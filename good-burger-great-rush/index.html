@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0A0805">
+  <title>手忙脚乱快餐店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ══════════════════════════════════
+       MENU SCREEN
+  ══════════════════════════════════ -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-bg">
+      <div class="checker-pattern"></div>
+      <div class="neon-glow-top"></div>
+    </div>
+    <div class="menu-content">
+
+      <div class="menu-logo">
+        <div class="burger-build" id="burger-build">
+          <img class="bb-layer bb-bun-bot"  src="assets/bun.png" draggable="false">
+          <img class="bb-layer bb-patty"    src="assets/patty_cooked.png" draggable="false">
+          <img class="bb-layer bb-topping"  src="assets/fries.png" draggable="false">
+          <img class="bb-layer bb-bun-top"  src="assets/drink.png" draggable="false">
+          <img class="bb-final"             src="assets/burger_logo.png" draggable="false">
+        </div>
+        <h1 class="logo-title" id="logo-title"><span class="jumble-char jc-1">手</span><span class="jumble-char jc-2">忙</span><span class="jumble-char jc-3">脚</span><span class="jumble-char jc-4">乱</span><span class="jumble-char jc-5">快</span><span class="jumble-char jc-6">餐</span><span class="jumble-char jc-7">店</span></h1>
+      </div>
+
+      <div class="menu-card">
+        <div class="menu-best-label" id="ui-best-label">BEST EARNINGS</div>
+        <div class="menu-best-value" id="menu-highscore">0</div>
+      </div>
+
+      <button class="btn-primary pulse-btn" id="btn-start">
+        开店！
+      </button>
+
+      <button class="btn-new-game" id="btn-new-game">
+        重新开始
+      </button>
+
+      <div class="menu-hint" id="ui-hint">
+        <span>Tap stations</span> to collect · <span>SERVE</span> to complete orders
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       GAME SCREEN
+  ══════════════════════════════════ -->
+  <div id="screen-game" class="screen">
+
+    <!-- HUD TOP -->
+    <div id="hud">
+      <button id="btn-pause" title="Pause">⏸</button>
+      <div class="hud-block" id="hud-score">
+        <div class="hud-val" id="val-score">0</div>
+        <div class="hud-lbl" id="ui-lbl-score">🪙 COINS</div>
+      </div>
+      <div class="hud-block hud-center" id="hud-combo">
+        <div class="hud-val combo-display" id="val-combo">×1</div>
+        <div class="hud-lbl" id="ui-lbl-combo">COMBO</div>
+      </div>
+      <div class="hud-block" id="hud-time">
+        <div class="hud-val" id="val-time">0:00</div>
+        <div class="hud-lbl" id="ui-lbl-time">TIME</div>
+      </div>
+      <button id="btn-mute" title="Mute / Unmute">♪</button>
+    </div>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="pause-overlay" class="hidden">
+      <div class="pause-card">
+        <div class="pause-title" id="pause-title">⏸ 暂停</div>
+        <div class="pause-day-info" id="pause-day-info">第 1 天</div>
+        <button class="btn-primary pause-btn" id="btn-resume">继续游戏 ▶</button>
+        <button class="btn-secondary pause-btn" id="btn-quit">返回主菜单</button>
+      </div>
+    </div>
+
+    <!-- 好评率 RATING BAR -->
+    <div id="stress-wrap">
+      <div id="ui-lbl-rating">⭐ 好评率</div>
+      <div id="stress-track">
+        <div id="stress-fill" style="width:100%"></div>
+      </div>
+      <div id="stress-pct">100%</div>
+    </div>
+
+    <!-- ORDER QUEUE -->
+    <div id="order-queue">
+      <div id="order-list">
+        <!-- order cards injected by JS -->
+      </div>
+      <div id="order-empty-msg">等待订单…</div>
+    </div>
+
+    <!-- EVENT BANNER -->
+    <div id="event-banner" class="hidden"></div>
+
+    <!-- DINING AREA — tables with NPC customers -->
+    <div id="dining-area">
+      <!-- JS dynamically generates table DOM -->
+    </div>
+
+    <!-- TRAY AREA -->
+    <div id="tray-area">
+      <div id="tray-header">
+        <span id="tray-label">YOUR TRAY</span>
+        <span id="tray-viability"></span>
+      </div>
+      <div id="tray-contents">
+        <div id="tray-hint">Tap a station below ↓</div>
+      </div>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div id="action-row">
+      <button id="btn-clear" class="action-btn clear-btn">
+        <span class="action-icon">✕</span>
+        <span class="action-lbl" id="ui-clear-lbl">CLEAR</span>
+      </button>
+      <button id="btn-serve" class="action-btn serve-btn" disabled>
+        <span class="action-icon">⬆</span>
+        <span class="action-lbl" id="ui-serve-lbl">SERVE</span>
+      </button>
+    </div>
+
+    <!-- STATIONS -->
+    <div id="stations">
+      <div class="station-btn" data-station="bun">
+        <div class="station-emoji"><img src="assets/bun.png" draggable="false"></div>
+        <div class="station-name" id="sn-bun">BUN</div>
+      </div>
+      <div class="station-btn station-patty" data-station="patty">
+        <div class="cook-slots">
+          <div class="cook-slot cook-empty">
+            <span class="cook-emoji"></span>
+            <div class="cook-progress"><div class="cook-progress-fill"></div></div>
+            <span class="cook-smoke hidden">~</span>
+          </div>
+          <div class="cook-slot cook-empty" style="display:none">
+            <span class="cook-emoji"></span>
+            <div class="cook-progress"><div class="cook-progress-fill"></div></div>
+            <span class="cook-smoke hidden">~</span>
+          </div>
+        </div>
+        <div class="station-name" id="sn-patty">GRILL</div>
+      </div>
+      <div class="station-btn" data-station="topping">
+        <div class="station-emoji"><img src="assets/topping.png" draggable="false"></div>
+        <div class="station-name" id="sn-topping">芝士</div>
+      </div>
+      <div class="station-btn station-drink" data-station="drink">
+        <div class="station-emoji"><img src="assets/drink.png" draggable="false"></div>
+        <div class="station-name" id="sn-drink">DRINK</div>
+        <div class="fill-meter">
+          <div class="fill-meter-fill"></div>
+          <div class="fill-meter-zone"></div>
+          <span class="fill-meter-label"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAUCE BAR (hidden until first sauce unlocked) -->
+    <div id="sauce-bar" class="hidden">
+      <div class="sauce-bar-header">
+        <span id="sauce-bar-label">酱料台</span>
+      </div>
+      <div id="sauce-stations">
+        <div class="station-btn sauce-station-btn" data-station="ketchup" id="sauce-btn-ketchup" style="display:none">
+          <div class="station-emoji"><img src="assets/ketchup.png" draggable="false"></div>
+          <div class="station-name" id="sn-ketchup">番茄酱</div>
+          <div class="station-cd-bar" id="cd-ketchup"></div>
+        </div>
+        <div class="station-btn sauce-station-btn" data-station="mayo" id="sauce-btn-mayo" style="display:none">
+          <div class="station-emoji"><img src="assets/mayo.png" draggable="false"></div>
+          <div class="station-name" id="sn-mayo">蛋黄酱</div>
+          <div class="station-cd-bar" id="cd-mayo"></div>
+        </div>
+        <div class="station-btn sauce-station-btn" data-station="bbq" id="sauce-btn-bbq" style="display:none">
+          <div class="station-emoji"><img src="assets/bbq.png" draggable="false"></div>
+          <div class="station-name" id="sn-bbq">BBQ酱</div>
+          <div class="station-cd-bar" id="cd-bbq"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING FEEDBACK LAYER -->
+    <div id="feedback-layer" aria-live="polite"></div>
+
+  </div>
+
+  <!-- ══════════════════════════════════
+       SETTLEMENT SCREEN  今日结算
+  ══════════════════════════════════ -->
+  <div id="screen-settle" class="screen">
+    <div class="settle-bg"></div>
+    <div class="settle-content">
+
+      <!-- 标题 -->
+      <div class="settle-header">
+        <div class="settle-bell"></div>
+        <h2 class="settle-title" id="settle-title">第 1 天营业完成！</h2>
+        <div class="settle-day-badge" id="settle-day-badge">第 1 天</div>
+      </div>
+
+      <!-- 营业额 -->
+      <div class="settle-revenue-block">
+        <div class="settle-revenue-val" id="settle-score">0</div>
+        <div class="settle-revenue-lbl" id="ui-settle-revenue-lbl">今日收入</div>
+      </div>
+
+      <!-- 好评率 + 出单数 -->
+      <div class="settle-stats-row">
+        <div class="settle-stat-block">
+          <div class="settle-stat-val" id="settle-served">0</div>
+          <div class="settle-stat-lbl" id="ui-settle-served-lbl">出单数</div>
+        </div>
+        <div class="settle-stat-divider"></div>
+        <div class="settle-stat-block">
+          <div class="settle-stat-val rating-pct" id="settle-rating-val">100%</div>
+          <div class="settle-stat-lbl" id="ui-settle-rating-lbl">顾客好评率</div>
+        </div>
+      </div>
+
+      <!-- 好评率条 -->
+      <div class="settle-rating-bar-wrap">
+        <div class="settle-rating-bar-track">
+          <div class="settle-rating-bar-fill" id="settle-rating-bar-fill" style="width:100%"></div>
+        </div>
+        <div class="settle-rating-quality" id="settle-rating-quality"></div>
+      </div>
+
+      <!-- 门店评分 + 明日客流 -->
+      <div class="settle-shop-info">
+        <div class="settle-shop-rating-block">
+          <div class="settle-shop-rating-label">门店评分</div>
+          <div class="settle-shop-rating-stars" id="settle-shop-stars">★★★☆☆</div>
+          <div class="settle-shop-rating-num" id="settle-shop-num">3.0</div>
+        </div>
+        <div class="settle-traffic-block">
+          <div class="settle-traffic-label">明日客流</div>
+          <div class="settle-traffic-val" id="settle-traffic-val">正常</div>
+        </div>
+      </div>
+
+      <!-- 金币结算卡 -->
+      <div class="settle-tips-card">
+        <div class="settle-tips-row">
+          <span id="ui-settle-base-lbl">基础金币</span>
+          <span id="settle-base-tips">0</span>
+        </div>
+        <div class="settle-tips-row">
+          <span>堂食小费</span>
+          <span id="settle-dining-tips">0</span>
+        </div>
+        <div class="settle-tips-row settle-staff-cost hidden" id="settle-staff-row">
+          <span>员工薪资</span>
+          <span id="settle-staff-cost" class="settle-cost-val">-0</span>
+        </div>
+        <div class="settle-tips-divider"></div>
+        <div class="settle-tips-row settle-tips-total">
+          <span id="ui-settle-total-lbl">获得金币</span>
+          <span id="settle-total-tips" class="settle-coins">0</span>
+        </div>
+      </div>
+
+      <div id="settle-new-best" class="settle-new-best hidden">单日新纪录！</div>
+
+      <!-- 金币余额 -->
+      <div class="settle-wallet-row">
+        <span id="ui-settle-wallet-lbl">金币余额</span>
+        <span id="settle-wallet-val" class="settle-wallet-val">0</span>
+      </div>
+
+      <button class="btn-upgrade-main" id="btn-to-upgrade">升级厨房</button>
+      <button class="btn-primary" id="btn-next-day">明日开店 ▶</button>
+      <button class="btn-secondary" id="btn-settle-menu">返回主菜单</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       UPGRADE SCREEN  厨房升级
+  ══════════════════════════════════ -->
+  <div id="screen-upgrade" class="screen">
+    <div class="upg-bg"></div>
+    <div class="upg-layout">
+
+      <!-- 顶栏 -->
+      <div class="upg-topbar">
+        <h2 class="upg-screen-title" id="upg-screen-title">厨房升级</h2>
+        <div class="upg-wallet-chip">
+          <span id="upg-wallet-label">金币余额</span>
+          <span class="upg-wallet-amount" id="upg-wallet-amount">0</span>
+          <span class="upg-wallet-icon">🪙</span>
+        </div>
+      </div>
+
+      <!-- 标签页 -->
+      <div class="upg-tabs">
+        <button class="upg-tab-btn active" data-tab="tab-upgrades-panel" id="tab-btn-upgrade">工位升级</button>
+        <button class="upg-tab-btn" data-tab="tab-menu-panel" id="tab-btn-menu">菜单解锁</button>
+      </div>
+
+      <!-- 内容区（可滚动） -->
+      <div class="upg-scroll">
+
+        <!-- 工位升级 tab -->
+        <div class="upg-tab-panel" id="tab-upgrades-panel">
+          <div id="tab-upgrades-content"></div>
+        </div>
+
+        <!-- 菜单解锁 tab -->
+        <div class="upg-tab-panel hidden" id="tab-menu-panel">
+          <div id="tab-menu-content"></div>
+        </div>
+
+      </div>
+
+      <!-- 底部操作 -->
+      <div class="upg-footer">
+        <button class="btn-primary" id="btn-start-day">今日开店 ▶</button>
+        <button class="btn-secondary" id="btn-upgrade-back">← 查看结算</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

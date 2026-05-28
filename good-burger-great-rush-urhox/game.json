@@ -1,0 +1,22 @@
+{
+  "name": "Good Burger, Great Rush",
+  "name_zh": "手忙脚乱快餐店",
+  "version": "1.0.0",
+  "author": {
+    "name": "fosslab",
+    "github": "fosslab"
+  },
+  "description": "A fast-paced vertical-screen diner management game",
+  "description_zh": "竖屏单手操作的快餐模拟经营游戏，2分钟一局，烤肉、调饮、出单、堂食全流程",
+  "category": "casual",
+  "tags": ["2d", "nanovg", "time-management", "cooking", "casual"],
+  "engine": {
+    "name": "UrhoX",
+    "minVersion": "1.0.0"
+  },
+  "entry": "scripts/main.lua",
+  "orientation": "portrait",
+  "license": "MIT",
+  "created": "2026-03-18",
+  "updated": "2026-03-18"
+}
